@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0cm, a4paper]{geometry}
+\usepackage{graphicx}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usepackage[gray]{xcolor}
+\usepackage{microtype}
+
+\pagestyle{empty}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+    % Background (optional, restricted to A6 area if needed, but white is fine)
+    
+    % Cutout guide: Right-angled rectangular black dotted border
+    \draw[line width=0.5pt, black, dash pattern=on 2pt off 2pt] 
+        ([xshift=1.1cm, yshift=-10.1cm]current page.north west) 
+        rectangle 
+        ([xshift=13.25cm, yshift=-0.4cm]current page.north west);
+
+    % Rounded Rectangle Border - Positioned in top-left A6 area
+    % A6 is 14.8cm x 10.5cm.
+    \draw[line width=4pt, black, rounded corners=0.8cm] 
+        ([xshift=1.2cm, yshift=-10cm]current page.north west) 
+        rectangle 
+        ([xshift=13.15cm, yshift=-0.5cm]current page.north west);
+
+    % LEFT COLUMN: Caducée (top) + QR Code (bottom)
+    % Caducée
+    \node[anchor=north west] (caducee) at ([xshift=1.5cm, yshift=-0.8cm]current page.north west) {
+        \includegraphics[height=6.2cm, keepaspectratio]{img/caducée1.jpg}
+    };
+
+    % QR Code (bottom left of A6 zone)
+    \node[anchor=south west] (qr) at ([xshift=1.8cm, yshift=-9.7cm]current page.north west) {
+        \qrcode[height=1.8cm]{tel:0641881100}
+    };
+
+    % RIGHT COLUMN: Header + Logo + Phone Bar
+    % Header (anchored relative to A6 top-center area)
+    \node[anchor=north, text width=7.5cm, align=center] (header) at ([xshift=9.2cm, yshift=-1.1cm]current page.north west) {
+        \textsf{\textbf{\Large Professionnel qualifié\\ de l'aide à domicile}}
+    };
+
+    % Logo (below Header)
+    \node[anchor=north] (logo) at ([yshift=-0.1cm]header.south) {
+        \includegraphics[width=6.2cm]{img/logo.png}
+    };
+
+    % Phone Bar (below Logo)
+    \node[anchor=north] (phonebar) at ([yshift=-0.1cm]logo.south) {
+        \includegraphics[width=5cm]{img/auxiliadom_phone.png}
+    };
+
+    % BOTTOM RIGHT: Message + Phone Number (aligned with QR height)
+    \node[anchor=west, text width=9cm] at ([xshift=0.5cm]qr.east) {
+        \begin{tabular}{@{}l@{}}
+            \textsf{\textbf{\resizebox{7.2cm}{!}{Stationnement temporaire.}}} \\
+            \textsf{\textbf{\resizebox{7.2cm}{!}{Appelez-moi si je dérange !}}} \\
+            \textsf{\textbf{\Huge 06 41 88 11 00}}
+        \end{tabular}
+    };
+
+\end{tikzpicture}
+\end{document}
